@@ -1,0 +1,752 @@
+<!doctype html>
+<html lang="es-NI">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Administración | DúoTech</title>
+  <style>:root {
+  color-scheme: light;
+  --ink: #13294e;
+  --muted: #425777;
+  --line: #d6e1ee;
+  --blue: #1054c6;
+  --blue-dark: #0b409d;
+  --paper: #f3f7fd;
+  --white: #fff;
+  --radius: 14px;
+  font: 16px/1.45 "Segoe UI", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; min-width: 280px; background: var(--paper); color: var(--ink); }
+button, input, select, textarea { font: inherit; color: inherit; }
+h1, h2, h3, p { margin: 0; }
+a { color: var(--blue-dark); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid #2a7ce9; outline-offset: 3px; }
+button { cursor: pointer; }
+button:disabled { cursor: default; opacity: .55; }
+
+.wrap { width: calc(100% - 44px); max-width: 1190px; margin-inline: auto; }
+.site-header { border-bottom: 1px solid var(--line); background: var(--white); }
+.header-content, .header-actions { display: flex; align-items: center; gap: 10px; }
+.header-content { justify-content: space-between; min-height: 74px; }
+.brand { font-size: clamp(1.25rem, 4vw, 1.95rem); font-weight: 800; letter-spacing: -.055em; color: var(--ink); text-decoration: none; }
+.brand span { color: var(--blue); }
+main { padding-block: 34px 64px; }
+
+.button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 44px; padding: 8px 13px; border: 1px solid transparent;
+  border-radius: 8px; font-size: .9rem; font-weight: 700; text-decoration: none;
+}
+.button.primary { color: white; background: var(--blue); }
+.button.primary:hover:not(:disabled) { background: var(--blue-dark); }
+.button.quiet { color: var(--ink); border-color: var(--line); background: white; }
+.button.quiet:hover:not(:disabled) { background: #e9f2ff; }
+
+.login { width: min(100%, 510px); margin: 6vh auto 0; padding: clamp(20px, 5vw, 36px); border: 1px solid var(--line); border-radius: var(--radius); background: white; box-shadow: 0 14px 38px #1c3b6312; }
+h1 { font-size: clamp(1.75rem, 4vw, 2.55rem); line-height: 1.09; letter-spacing: -.04em; }
+h2 { font-size: clamp(1.35rem, 3vw, 1.8rem); line-height: 1.15; letter-spacing: -.025em; }
+h3 { font-size: 1.08rem; }
+.login p, .panel-heading p { margin-top: 10px; color: var(--muted); }
+.login form { margin-top: 24px; display: grid; gap: 15px; }
+label { display: grid; gap: 6px; font-size: .95rem; font-weight: 650; }
+input:not([type="checkbox"]), select, textarea {
+  min-height: 44px; width: 100%; padding: 8px 11px;
+  border: 1px solid #aebfd5; border-radius: 7px; background: white; font-weight: 400;
+}
+textarea { resize: vertical; }
+
+.banner {
+  display: flex; justify-content: space-between; align-items: center; gap: 18px; flex-wrap: wrap;
+  padding: clamp(20px, 4vw, 34px); border-radius: var(--radius); color: white;
+  background: radial-gradient(ellipse at 95% 110%, #24699b 0%, #133d6d 46%, #112849 100%);
+}
+.banner p { margin-top: 8px; color: #daeaff; }
+.banner .account { margin: 0; padding: 7px 11px; border: 1px solid #a9cdeb70; border-radius: 8px; overflow-wrap: anywhere; font-size: .89rem; }
+.tabs { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 23px; border-bottom: 1px solid var(--line); }
+.tabs button { position: relative; min-height: 44px; padding: 8px 14px 10px; border: 0; background: transparent; color: var(--muted); font-weight: 700; }
+.tabs button[aria-pressed="true"] { color: var(--blue-dark); }
+.tabs button[aria-pressed="true"]::after { content: ""; position: absolute; inset: auto 0 -1px; height: 3px; border-radius: 3px; background: var(--blue); }
+.tabs button:hover { color: var(--blue-dark); background: #e9f2ff; }
+.panel { margin-top: 15px; padding: clamp(16px, 3vw, 26px); border: 1px solid var(--line); border-radius: var(--radius); background: white; }
+.panel-heading { display: flex; gap: 12px; flex-wrap: wrap; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+.feedback { margin: 10px 0; color: #174b94; font-size: .95rem; }
+.feedback.error { color: #a22634; }
+.empty { padding: 15px 0; color: var(--muted); }
+.muted, .compact { color: var(--muted); font-size: .88rem; }
+
+.editor { margin-bottom: 18px; border: 1px solid var(--line); border-radius: 10px; padding: 16px; background: var(--paper); }
+.editor-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 13px 16px; margin-top: 13px; }
+.editor-grid .wide { grid-column: 1 / -1; }
+.check { display: flex; gap: 8px; align-items: center; align-self: end; min-height: 44px; }
+.check input { width: 1.05em; height: 1.05em; accent-color: var(--blue); }
+.editor-actions, .row-actions, .pagination { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.editor-actions, .pagination { margin-top: 14px; }
+.pagination { justify-content: center; }
+
+.record-label { margin-bottom: 10px; color: var(--muted); font-size: .9rem; }
+.table-wrap { max-width: 100%; overflow: auto; }
+table { width: 100%; border-collapse: collapse; font-size: .95rem; overflow-wrap: anywhere; }
+th, td { padding: 12px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+th { background: #eff5fc; color: var(--ink); font-weight: 700; }
+th:first-child { border-top-left-radius: 7px; }
+th:last-child { border-top-right-radius: 7px; }
+td > :first-child { margin-top: 0; }
+td > :last-child { margin-bottom: 0; }
+.money { white-space: nowrap; font-variant-numeric: tabular-nums; font-weight: 700; }
+.items-list, .audit-list { margin: 4px 0; padding-left: 18px; }
+.items-list li + li, .audit-list li + li { margin-top: 3px; }
+.stack { display: grid; gap: 5px; }
+.status-chip { display: inline-flex; justify-self: start; width: fit-content; padding: 3px 8px; border-radius: 5px; background: #eaf1fb; color: #183e77; font-size: .87rem; font-weight: 700; }
+.status-chip.positive { background: #e2f3eb; color: #216347; }
+
+.cart-record { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.cart-record + .cart-record { margin-top: 9px; }
+.cart-record summary { cursor: pointer; min-height: 44px; padding: 12px 14px; background: #f4f8fd; }
+.cart-record summary:focus-visible { outline-offset: -4px; }
+.cart-record .table-wrap { padding-inline: 10px; }
+.cart-record tbody tr:last-child td { border-bottom: 0; }
+.price-change { font-variant-numeric: tabular-nums; }
+
+@media (max-width: 680px) {
+  .wrap { width: calc(100% - 26px); }
+  .header-content { min-height: 63px; }
+  main { padding-top: 20px; }
+  .tabs button { flex: 1; padding-inline: 6px; font-size: .9rem; }
+  .responsive-table, .responsive-table tbody { display: block; }
+  .responsive-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .responsive-table tr { display: grid; gap: 6px; border: 1px solid var(--line); padding: 10px; border-radius: 8px; background: white; }
+  .responsive-table tr + tr { margin-top: 8px; }
+  .responsive-table td { display: grid; gap: 3px; border: 0; padding: 0; }
+  .responsive-table td[data-label]::before { content: attr(data-label); color: var(--muted); font-size: .83rem; font-weight: 650; }
+  .cart-record .table-wrap { padding: 8px; }
+}
+@media (max-width: 430px) {
+  .editor-grid { grid-template-columns: 1fr; }
+  .header-actions { gap: 5px; }
+  .header-actions .button { padding-inline: 7px; font-size: .83rem; }
+}
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-content">
+      <a class="brand" href="./" aria-label="Ir a la tienda DúoTech">Dúo<span>Tech</span></a>
+      <div class="header-actions">
+        <a class="button quiet" href="./">Ver tienda</a>
+        <button class="button quiet" id="signout" type="button" hidden>Cerrar sesión</button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="login" id="access" aria-labelledby="access-title">
+      <h1 id="access-title" tabindex="-1">Administración de DúoTech</h1>
+      <p id="access-description">Iniciá sesión con tu cuenta de administrador para ver pedidos y gestionar el catálogo.</p>
+      <form id="login" method="post" hidden>
+        <label>Correo electrónico <input name="email" id="email" type="email" autocomplete="username" required maxlength="254"></label>
+        <label>Contraseña <input name="password" id="password" type="password" autocomplete="current-password" required></label>
+        <button class="button primary" type="submit">Iniciar sesión</button>
+      </form>
+      <p class="feedback" id="login-feedback" role="alert" hidden></p>
+    </section>
+
+    <section id="admin" aria-labelledby="admin-title" hidden>
+      <div class="banner">
+        <div><h1 id="admin-title">Administración</h1><p>Gestioná los pedidos y el catálogo de tu tienda.</p></div>
+        <p class="account" id="signed-in"></p>
+      </div>
+      <nav class="tabs" aria-label="Secciones de administración">
+        <button type="button" data-tab="orders" aria-pressed="true">Pedidos</button>
+        <button type="button" data-tab="carts" aria-pressed="false">Carritos</button>
+        <button type="button" data-tab="catalog" aria-pressed="false">Catálogo</button>
+        <button type="button" data-tab="audit" aria-pressed="false">Historial</button>
+      </nav>
+      <section class="panel" aria-labelledby="panel-title">
+        <div class="panel-heading">
+          <div><h2 id="panel-title" tabindex="-1">Pedidos</h2><p id="panel-description"></p></div>
+          <button class="button primary" id="new-product" type="button" hidden>Agregar producto</button>
+        </div>
+        <p class="feedback" id="panel-feedback" role="status" hidden></p>
+        <form class="editor" id="editor" method="post" hidden aria-labelledby="editor-title">
+          <h3 id="editor-title">Agregar producto</h3>
+          <div class="editor-grid">
+            <label class="wide">Nombre <input name="name" required maxlength="100"></label>
+            <label class="wide">Descripción <textarea name="detail" required maxlength="500" rows="3"></textarea></label>
+            <label>Precio en C$ <input name="price" type="number" min="1" max="500000" step="1" required></label>
+            <label>Precio anterior en C$ <input name="previous" type="number" min="2" max="500000" step="1" placeholder="Opcional"></label>
+            <label>Categoría
+              <select name="type">
+                <option value="audio">Audífonos</option>
+                <option value="charge">Cargadores y cables</option>
+              </select>
+            </label>
+            <label>Línea <input name="line" list="product-lines" value="Apple" maxlength="40" required></label>
+            <datalist id="product-lines"><option>Apple</option><option>Samsung</option><option>JBL</option><option>PowerBanks</option></datalist>
+            <label class="wide">Enlace HTTPS de la imagen <input name="image_url" type="url" maxlength="2048" placeholder="Opcional"></label>
+            <label>Orden en el catálogo <input name="sort_index" type="number" min="0" max="9999" value="100" step="1" required></label>
+            <label class="check"><input name="active" type="checkbox" checked> Mostrar en la tienda</label>
+          </div>
+          <div class="editor-actions">
+            <button class="button primary" type="submit">Guardar producto</button>
+            <button class="button quiet" type="button" id="cancel-edit">Cancelar</button>
+          </div>
+        </form>
+        <div id="records"></div>
+        <nav class="pagination" id="catalog-pages" aria-label="Páginas del catálogo" hidden>
+          <button class="button quiet" id="catalog-prev" type="button">Anterior</button>
+          <span id="catalog-page"></span>
+          <button class="button quiet" id="catalog-next" type="button">Siguiente</button>
+        </nav>
+      </section>
+    </section>
+  </main>
+  <script>window.DUOTECH_CONFIG={"url":"https://yuwsxtpciswnxgaewkqw.supabase.co","publishableKey":"sb_publishable_R43kc3iEZqPhloZMXEGqYQ_S_gkEghF"};</script>
+  <script>"use strict";
+
+window.DuoTechData = (() => {
+  const {url,publishableKey} = window.DUOTECH_CONFIG ?? {};
+  const configured = typeof url === "string" && /^https:\/\/[a-z0-9]+\.supabase\.co$/.test(url) &&
+    typeof publishableKey === "string" && /^sb_publishable_[\w-]+$/.test(publishableKey);
+
+  async function request(path,{method="GET",body,token,prefer,keepalive=false} = {}) {
+    if (!configured) throw new Error("La base de datos todavía no está conectada.");
+    if (typeof path !== "string" || !/^\/(rest|auth)\/v1\//.test(path)) throw new Error("Ruta de datos inválida.");
+    const address = new URL(path,url);
+    if (address.origin !== url) throw new Error("Destino de datos inválido.");
+    const headers = {apikey:publishableKey};
+    if (body !== undefined) headers["Content-Type"] = "application/json";
+    if (token) headers.Authorization = "Bearer " + token;
+    if (prefer) headers.Prefer = prefer;
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(),8000);
+    try {
+      const response = await fetch(address,{
+        method,headers,body:body === undefined ? undefined : JSON.stringify(body),
+        credentials:"omit",cache:"no-store",redirect:"error",referrerPolicy:"no-referrer",
+        signal:controller.signal,keepalive,
+      });
+      if (!response.ok) {
+        const error = new Error("No se pudo completar la solicitud.");
+        error.status = response.status;
+        throw error;
+      }
+      const content = await response.text();
+      return content ? JSON.parse(content) : null;
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  return Object.freeze({configured,request});
+})();
+</script>
+  <script>"use strict";
+
+(() => {
+  const api = window.DuoTechData;
+  const $ = id => document.getElementById(id);
+  const login = $("login");
+  const editor = $("editor");
+  const records = $("records");
+  const tabs = Array.from(document.querySelectorAll("[data-tab]"));
+  const moneyFormat = new Intl.NumberFormat("es-NI", {style:"currency",currency:"NIO",maximumFractionDigits:0});
+  const dateFormat = new Intl.DateTimeFormat("es-NI", {
+    dateStyle:"short",timeStyle:"short",timeZone:"America/Managua",
+  });
+  const variantLabels = {"usb":"USB-C a USB-C","lightning":"USB-C a Lightning"};
+  const activityLabels = {add:"Agregó",set_quantity:"Cambió la cantidad",remove:"Quitó"};
+  const categoryLabels = {audio:"Audífonos",charge:"Cargadores y cables"};
+  const sections = {
+    orders:["Pedidos","Un pedido queda iniciado al tocar «Pedir por WhatsApp». Marcá «Recibido» cuando te llegue el mensaje."],
+    carts:["Carritos","El nombre aparece cuando hay un pedido registrado para ese carrito."],
+    catalog:["Catálogo","Los productos visibles aparecen en la tienda. Cada cambio queda en el historial."],
+    audit:["Historial del catálogo","Consultá qué cambió, cuándo y desde qué cuenta."],
+  };
+  const auditFields = {
+    name:"Nombre",detail:"Descripción",price:"Precio",previous:"Precio anterior",type:"Categoría",
+    line:"Línea",image_url:"Imagen",active:"Visibilidad",sort_index:"Orden",
+  };
+  const catalogPageSize = 30;
+  let token = null;
+  let tab = "orders";
+  let catalogPage = 0;
+  let renderVersion = 0;
+  let editingId = null;
+
+  function element(tag, value, className) {
+    const node = document.createElement(tag);
+    if (value !== undefined) node.textContent = value;
+    if (className) node.className = className;
+    return node;
+  }
+
+  function button(label,onClick,className = "button quiet") {
+    const control = element("button",label,className);
+    control.type = "button";
+    control.addEventListener("click",onClick);
+    return control;
+  }
+
+  function stack(...contents) {
+    const group = element("div",undefined,"stack");
+    group.append(...contents);
+    return group;
+  }
+
+  function setFeedback(id,message,error = false) {
+    const node = $(id);
+    node.textContent = message;
+    node.hidden = !message;
+    node.classList.toggle("error",error);
+  }
+
+  function time(value) {
+    const date = new Date(value);
+    if (!value || !Number.isFinite(date.valueOf())) return "Sin fecha";
+    const node = element("time",dateFormat.format(date));
+    node.dateTime = date.toISOString();
+    return node;
+  }
+
+  function shortId(id) {
+    return String(id ?? "").slice(0,8).toUpperCase();
+  }
+
+  function makeTable(labels,rows,responsive = true) {
+    const wrap = element("div",undefined,"table-wrap");
+    const table = element("table",undefined,responsive ? "responsive-table" : undefined);
+    const heading = table.createTHead().insertRow();
+    for (const label of labels) {
+      const column = element("th",label);
+      column.scope = "col";
+      heading.append(column);
+    }
+    const body = table.createTBody();
+    for (const values of rows) {
+      const row = body.insertRow();
+      values.forEach((value,index) => {
+        const cell = row.insertCell();
+        cell.dataset.label = labels[index];
+        cell.append(value);
+      });
+    }
+    wrap.append(table);
+    return wrap;
+  }
+
+  function list(items,className) {
+    const root = element("ul",undefined,className);
+    for (const item of items) {
+      const li = element("li");
+      li.append(item);
+      root.append(li);
+    }
+    return root;
+  }
+
+  function labelRows(text) {
+    records.append(element("p",text,"record-label"));
+  }
+
+  function setRowsEmpty(message) {
+    records.replaceChildren(element("p",message,"empty"));
+  }
+
+  function chip(label,positive) {
+    return element("span",label,positive ? "status-chip positive":"status-chip");
+  }
+
+  async function ownerRequest(path,options = {}) {
+    const auth = token;
+    if (!auth) throw new Error("Acceso pendiente");
+    try {
+      return await api.request(path,{...options,token:auth});
+    } catch (error) {
+      if ((error.status === 401 || error.status === 403) && token === auth) {
+        clearSession(error.status === 401 ? "Tu sesión venció. Volvé a iniciar sesión."
+          : "Tu cuenta ya no tiene acceso a este panel.");
+      }
+      throw error;
+    }
+  }
+
+  function closeEditor(restoreFocus = false) {
+    if (editor.hidden) return;
+    const editedId = editingId;
+    editor.hidden = true;
+    editor.reset();
+    editor.elements.previous.setCustomValidity("");
+    editor.elements.image_url.setCustomValidity("");
+    editingId = null;
+    if (restoreFocus && tab === "catalog") {
+      const trigger = Array.from(records.querySelectorAll("[data-edit]"))
+        .find(control => control.dataset.edit === editedId);
+      (trigger ?? $("new-product")).focus();
+    }
+  }
+
+  function clearSession(message = "",focus = true) {
+    token = null;
+    renderVersion += 1;
+    tab = "orders";
+    catalogPage = 0;
+    $("admin").hidden = true;
+    $("signout").hidden = true;
+    $("signed-in").textContent = "";
+    records.replaceChildren();
+    records.removeAttribute("aria-busy");
+    setFeedback("panel-feedback","");
+    closeEditor();
+    $("access").hidden = false;
+    setFeedback("login-feedback",message,Boolean(message));
+    if (focus) $("access-title").focus();
+  }
+
+  function revoke(accessToken) {
+    if (!accessToken) return;
+    void api.request("/auth/v1/logout?scope=local",{method:"POST",token:accessToken}).catch(() => {});
+  }
+
+  login.addEventListener("submit",async event => {
+    event.preventDefault();
+    if (!api?.configured) return;
+    const submit = login.querySelector('button[type="submit"]');
+    submit.disabled = true;
+    submit.textContent = "Ingresando…";
+    setFeedback("login-feedback","");
+    const version = renderVersion;
+    const credentials = {email:$("email").value.trim(),password:$("password").value};
+    $("password").value = "";
+    let pendingToken;
+    try {
+      const session = await api.request("/auth/v1/token?grant_type=password",{method:"POST",body:credentials});
+      pendingToken = session?.access_token;
+      if (typeof pendingToken !== "string" || !pendingToken) throw new Error("Sesión no disponible");
+      const owner = await api.request("/rest/v1/rpc/duo_is_owner",{method:"POST",body:{},token:pendingToken});
+      if (version !== renderVersion) return;
+      if (owner !== true) {
+        setFeedback("login-feedback","Esta cuenta no tiene acceso a la administración de DúoTech.",true);
+        return;
+      }
+      token = pendingToken;
+      pendingToken = null;
+      login.reset();
+      $("access").hidden = true;
+      $("signout").hidden = false;
+      $("signed-in").textContent = session.user?.email ?? credentials.email;
+      $("admin").hidden = false;
+      showSection("orders",true);
+    } catch (error) {
+      if (version === renderVersion) {
+        setFeedback("login-feedback",error.status === 429
+          ? "Hubo varios intentos seguidos. Esperá un momento y volvé a probar."
+          : "No pudimos iniciar sesión. Revisá tus datos y volvé a intentar.",true);
+      }
+    } finally {
+      credentials.password = "";
+      revoke(pendingToken);
+      submit.disabled = false;
+      submit.textContent = "Iniciar sesión";
+    }
+  });
+
+  $("signout").addEventListener("click",() => {
+    const oldToken = token;
+    clearSession();
+    revoke(oldToken);
+  });
+  window.addEventListener("pagehide",() => {
+    clearSession("",false);
+    $("password").value = "";
+  });
+
+  function orderItems(items) {
+    if (!Array.isArray(items) || !items.length) return "Sin productos";
+    return list(items.map(item => {
+      const variant = variantLabels[item.variant];
+      return item.quantity + " × " + item.name + (variant ? " · " + variant : "");
+    }),"items-list");
+  }
+
+  function renderOrders(rows) {
+    labelRows("Últimos 100 pedidos como máximo. Horario de Nicaragua.");
+    const cells = rows.map(row => {
+      const received = row.status === "received";
+      const status = stack(chip(received ? "Recibido":"Iniciado",received));
+      if (received && row.received_at) status.append(time(row.received_at));
+      if (!received) {
+        const control = button("Marcar recibido",() => mutate(control,"orders",() => ownerRequest(
+          "/rest/v1/rpc/duo_mark_received",{method:"POST",body:{p_order_id:row.id}},
+        ),"Pedido " + shortId(row.id) + " marcado como recibido."));
+        control.setAttribute("aria-label","Marcar recibido el pedido " + shortId(row.id));
+        status.append(control);
+      }
+      return [
+        stack(element("strong","#" + shortId(row.id)),time(row.created_at)),
+        row.customer_name,orderItems(row.items),element("span",moneyFormat.format(row.total),"money"),status,
+      ];
+    });
+    records.append(makeTable(["Pedido","Cliente","Productos","Total","Estado"],cells));
+  }
+
+  function renderCarts(events,orders) {
+    labelRows("Últimos 100 movimientos como máximo. Horario de Nicaragua.");
+    const groups = new Map();
+    for (const event of events) {
+      if (!groups.has(event.cart_id)) groups.set(event.cart_id,[]);
+      groups.get(event.cart_id).push(event);
+    }
+    const names = new Map();
+    for (const order of orders) {
+      if (!names.has(order.cart_id)) names.set(order.cart_id,new Set());
+      names.get(order.cart_id).add(order.customer_name);
+    }
+    for (const [cartId,cartEvents] of groups) {
+      const record = element("details",undefined,"cart-record");
+      const linked = names.get(cartId);
+      const label = linked?.size === 1 ? "Pedido a nombre de " + [...linked][0]
+        : linked?.size > 1 ? "Varios pedidos vinculados" : "Visitante sin identificar";
+      const count = cartEvents.length;
+      const summary = element("summary");
+      summary.append(element("strong",label)," · Carrito #" + shortId(cartId) + " · " + count + (count === 1 ? " movimiento":" movimientos"));
+      record.append(summary);
+      const cells = cartEvents.map(event => {
+        const variant = variantLabels[event.variant];
+        return [
+          time(event.created_at),activityLabels[event.action] ?? "Cambio en el carrito",
+          (event.product_name ?? event.product_id) + (variant ? " · " + variant : ""),
+          String(event.quantity),
+        ];
+      });
+      record.append(makeTable(["Fecha","Acción","Producto","Cantidad resultante"],cells));
+      records.append(record);
+    }
+  }
+
+  function editProduct(product) {
+    setFeedback("panel-feedback","");
+    editor.reset();
+    editor.elements.previous.setCustomValidity("");
+    editor.elements.image_url.setCustomValidity("");
+    editingId = product?.id ?? null;
+    $("editor-title").textContent = product ? "Editar producto":"Agregar producto";
+    if (product) {
+      for (const field of ["name","detail","price","previous","type","line","image_url","sort_index"]) {
+        editor.elements[field].value = product[field] ?? "";
+      }
+      editor.elements.active.checked = product.active;
+    }
+    editor.hidden = false;
+    editor.elements.name.focus();
+  }
+
+  function renderCatalog(rows,hasMore) {
+    const cells = rows.map(row => {
+      const edit = button("Editar",() => editProduct(row));
+      edit.dataset.edit = row.id;
+      edit.setAttribute("aria-label","Editar " + row.name);
+      const action = row.active ? "Ocultar":"Mostrar";
+      const visibility = button(action,() => mutate(visibility,"catalog",() => saveProduct(
+        row.id,{active:!row.active},
+      ),row.active ? "Producto oculto en la tienda.":"Producto visible en la tienda."));
+      visibility.setAttribute("aria-label",action + " " + row.name);
+      const actions = element("div",undefined,"row-actions");
+      actions.append(edit,visibility);
+      return [
+        stack(element("strong",row.name),element("span",row.line + " · " + (categoryLabels[row.type] ?? row.type),"compact")),
+        element("span",moneyFormat.format(row.price),"money"),
+        chip(row.active ? "Visible":"Oculto",row.active),
+        actions,
+      ];
+    });
+    records.append(makeTable(["Producto","Precio","Visibilidad","Acciones"],cells));
+    $("catalog-pages").hidden = catalogPage === 0 && !hasMore;
+    $("catalog-prev").disabled = catalogPage === 0;
+    $("catalog-next").disabled = !hasMore;
+    $("catalog-page").textContent = "Página " + (catalogPage + 1);
+  }
+
+  function auditValue(field,value) {
+    if (value === null || value === undefined || value === "") return "Sin valor";
+    if (field === "price" || field === "previous") return moneyFormat.format(value);
+    if (field === "active") return value ? "Visible":"Oculto";
+    if (field === "type") return categoryLabels[value] ?? value;
+    return String(value);
+  }
+
+  function renderAudit(rows) {
+    labelRows("Últimos 100 cambios como máximo. Horario de Nicaragua.");
+    const cells = rows.map(row => {
+      const before = row.before_row ?? {};
+      const after = row.after_row ?? {};
+      const changes = Object.entries(auditFields)
+        .filter(([field]) => before[field] !== after[field] && (row.action !== "insert" || after[field] !== null))
+        .map(([field,label]) => row.action === "insert" ? label + " · " + auditValue(field,after[field])
+          : label + " · " + auditValue(field,before[field]) + " → " + auditValue(field,after[field]));
+      const action = row.action === "insert" ? "Producto agregado"
+        : before.active !== after.active ? (after.active ? "Producto visible":"Producto oculto") : "Producto editado";
+      return [
+        time(row.created_at), row.actor_email ?? "Cuenta de administración",
+        stack(element("strong",after.name ?? before.name ?? row.product_id),element("span",action,"compact")),
+        changes.length ? list(changes,"audit-list") : "Sin cambios en los campos del catálogo",
+      ];
+    });
+    records.append(makeTable(["Fecha","Cuenta","Producto","Cambios"],cells));
+  }
+
+  async function loadSection(section) {
+    const version = ++renderVersion;
+    records.replaceChildren(element("p","Cargando…","empty"));
+    records.setAttribute("aria-busy","true");
+    $("catalog-pages").hidden = true;
+    try {
+      if (section === "orders") {
+        const rows = await ownerRequest("/rest/v1/duo_orders?select=id,cart_id,customer_name,items,total,status,created_at,received_at&order=created_at.desc,id.desc&limit=100");
+        if (version !== renderVersion || !token) return;
+        records.replaceChildren();
+        if (rows.length) renderOrders(rows);
+        else setRowsEmpty("Todavía no hay pedidos registrados.");
+      } else if (section === "carts") {
+        const rows = await ownerRequest("/rest/v1/duo_cart_events?select=id,cart_id,action,product_id,product_name,variant,quantity,created_at&order=created_at.desc,id.desc&limit=100");
+        if (version !== renderVersion || !token) return;
+        if (!rows.length) {
+          setRowsEmpty("Todavía no hay movimientos de carrito registrados.");
+          return;
+        }
+        const ids = [...new Set(rows.map(row => row.cart_id))]
+          .filter(id => /^[\da-f]{8}(?:-[\da-f]{4}){3}-[\da-f]{12}$/i.test(id));
+        const orders = ids.length ? await ownerRequest("/rest/v1/duo_orders?select=cart_id,customer_name&cart_id=in."
+          + encodeURIComponent("(" + ids.join(",") + ")") + "&limit=1000") : [];
+        if (version !== renderVersion || !token) return;
+        records.replaceChildren();
+        renderCarts(rows,orders);
+      } else if (section === "catalog") {
+        const rows = await ownerRequest("/rest/v1/duo_products?select=id,name,detail,price,previous,type,line,image_url,active,sort_index"
+          + "&order=sort_index,id&limit=" + (catalogPageSize + 1) + "&offset=" + catalogPage*catalogPageSize);
+        if (version !== renderVersion || !token) return;
+        if (!rows.length && catalogPage > 0) {
+          catalogPage -= 1;
+          await loadSection("catalog");
+          return;
+        }
+        records.replaceChildren();
+        if (rows.length) renderCatalog(rows.slice(0,catalogPageSize),rows.length > catalogPageSize);
+        else setRowsEmpty("Todavía no hay productos.");
+      } else {
+        const rows = await ownerRequest("/rest/v1/duo_catalog_audit?select=id,product_id,action,actor_email,before_row,after_row,created_at&order=created_at.desc,id.desc&limit=100");
+        if (version !== renderVersion || !token) return;
+        records.replaceChildren();
+        if (rows.length) renderAudit(rows);
+        else setRowsEmpty("Todavía no hay cambios registrados en el catálogo.");
+      }
+    } catch {
+      if (version !== renderVersion || !token) return;
+      const retry = button("Reintentar",() => void loadSection(section));
+      records.replaceChildren(stack(element("p","No pudimos cargar esta sección.","empty"),retry));
+    } finally {
+      if (version === renderVersion) records.removeAttribute("aria-busy");
+    }
+  }
+
+  function showSection(section,focus = false) {
+    closeEditor();
+    tab = section;
+    if (section === "catalog") catalogPage = 0;
+    setFeedback("panel-feedback","");
+    for (const control of tabs) control.setAttribute("aria-pressed",String(control.dataset.tab === section));
+    $("panel-title").textContent = sections[section][0];
+    $("panel-description").textContent = sections[section][1];
+    $("new-product").hidden = section !== "catalog";
+    if (focus) $("panel-title").focus();
+    void loadSection(section);
+  }
+
+  async function saveProduct(id,product) {
+    const endpoint = "/rest/v1/duo_products";
+    const saved = id
+      ? await ownerRequest(endpoint + "?id=eq." + encodeURIComponent(id),{method:"PATCH",body:product,prefer:"return=representation"})
+      : await ownerRequest(endpoint,{
+          method:"POST",body:{id:"p-" + crypto.randomUUID(), ...product},prefer:"return=representation",
+        });
+    if (!Array.isArray(saved) || !saved.length) throw new Error("Producto no actualizado");
+  }
+
+  async function mutate(control,section,operation,message,onSuccess) {
+    if (control.disabled || !token) return;
+    const auth = token;
+    control.disabled = true;
+    setFeedback("panel-feedback","");
+    try {
+      await operation();
+      if (token === auth && tab === section) {
+        if (document.activeElement === control) $("panel-title").focus({preventScroll:true});
+        onSuccess?.();
+        setFeedback("panel-feedback",message);
+        await loadSection(section);
+      }
+    } catch {
+      if (token === auth && tab === section) {
+        setFeedback("panel-feedback","No pudimos guardar el cambio. Revisá la conexión y volvé a intentar.",true);
+      }
+    } finally {
+      control.disabled = false;
+    }
+  }
+
+  editor.addEventListener("submit",event => {
+    event.preventDefault();
+    const fields = editor.elements;
+    const price = fields.price.valueAsNumber;
+    const previous = fields.previous.value ? fields.previous.valueAsNumber : null;
+    fields.previous.setCustomValidity(previous !== null && previous <= price ? "El precio anterior debe ser mayor que el actual." : "");
+    const photo = fields.image_url.value.trim();
+    try {
+      if (photo) {
+        const url = new URL(photo);
+        if (url.protocol !== "https:" || url.username || url.password) throw new Error("Enlace no válido");
+      }
+      fields.image_url.setCustomValidity("");
+    } catch {
+      fields.image_url.setCustomValidity("Usá un enlace HTTPS directo a la imagen.");
+    }
+    const name = fields.name.value.trim(), detail = fields.detail.value.trim(), line = fields.line.value.trim();
+    if (!name || !detail || !line) {
+      setFeedback("panel-feedback","Completá el nombre, la descripción y la línea del producto.",true);
+      return;
+    }
+    if (!editor.reportValidity()) return;
+    const id = editingId;
+    const product = {
+      name,detail,price,previous,type:fields.type.value,line,image_url:photo || null,
+      sort_index:fields.sort_index.valueAsNumber,active:fields.active.checked,
+    };
+    const submit = editor.querySelector('button[type="submit"]');
+    void mutate(submit,"catalog",() => saveProduct(id,product),
+      id ? "Cambios del producto guardados.":"Producto agregado.",() => {
+        if (!editor.hidden && id === editingId) closeEditor();
+      });
+  });
+
+  editor.elements.price.addEventListener("input",() => editor.elements.previous.setCustomValidity(""));
+  editor.elements.previous.addEventListener("input",() => editor.elements.previous.setCustomValidity(""));
+  editor.elements.image_url.addEventListener("input",() => editor.elements.image_url.setCustomValidity(""));
+  $("new-product").addEventListener("click",() => editProduct());
+  $("cancel-edit").addEventListener("click",() => closeEditor(true));
+  for (const control of tabs) control.addEventListener("click",() => showSection(control.dataset.tab));
+  for (const [id,step] of [["catalog-prev",-1],["catalog-next",1]]) {
+    $(id).addEventListener("click",() => {
+      closeEditor();
+      catalogPage = Math.max(0,catalogPage + step);
+      void loadSection("catalog");
+    });
+  }
+  if (api?.configured) login.hidden = false;
+  else $("access-description").textContent = "La base de datos todavía está pendiente de conexión.";
+})();
+</script>
+</body>
+</html>
