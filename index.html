@@ -132,6 +132,17 @@ dialog{padding:0;border:1px solid var(--line);border-radius:12px;width:min(902px
 .detail-info #detail-price>.price{font-size:clamp(2.2rem,7vw,3.15rem);line-height:1.1}
 .cart-remove.icon-button{display:grid;place-items:center;width:44px;height:44px;color:#b42318;border-color:#f3bab4;background:#fff4f3}
 .cart-remove.icon-button:hover{background:#ffe4e0}
+#detail[open]{display:flex;flex-direction:column;overflow:hidden}
+#detail .dialog-head,.detail-actions{flex:none}
+#detail .detail-grid{min-height:0;overflow:auto;overscroll-behavior:contain}
+.detail-actions{display:flex;gap:8px;padding:12px 16px;border-top:1px solid var(--line);background:white}
+.detail-actions .btn{flex:1}
+.qty .cart-remove{margin-left:5px}
+@media(max-width:650px){
+  .detail-actions{padding-bottom:max(12px,env(safe-area-inset-bottom))}
+  .cart-row{grid-template-columns:50px minmax(0,1fr) auto;gap:8px}
+  .cart-row img{width:50px;height:52px}
+}
 </style></head>
 <body>
 <header class="header"><div class="wrap nav">
@@ -199,7 +210,11 @@ dialog{padding:0;border:1px solid var(--line);border-radius:12px;width:min(902px
   <label class="form-label" id="variant-row" hidden>Tipo de cable<select class="variant" id="variant"><option value="usb">USB-C a USB-C</option><option value="lightning">USB-C a Lightning</option></select></label>
   <label class="form-label">Cantidad<input id="quantity" type="number" required min="1" max="99" value="1"></label>
   <p class="hint" data-data-notice hidden>Registramos la actividad de este carrito para identificar tu pedido.</p>
-  <button class="btn blue" type="submit">Agregar al carrito</button><button class="btn light" type="submit" value="order">Pedir ahora</button></form></div>
+  </form></div>
+  <div class="detail-actions">
+    <button class="btn blue" type="submit" form="detail-form">Agregar al carrito</button>
+    <button class="btn light" type="submit" form="detail-form" value="order">Pedir ahora</button>
+  </div>
 </dialog>
 <dialog id="cart" class="cart-dialog" aria-labelledby="cart-title">
   <div class="dialog-head"><h2 id="cart-title">Tu carrito</h2><button type="button" class="icon-button" data-close aria-label="Cerrar carrito">×</button></div>
@@ -1431,10 +1446,13 @@ function productCard(product) {
   const actions = element("div","card-actions");
   const amount = element("div");
   putPrice(amount,product);
-  const open = element("button","btn blue","Ordenar al carrito");
+  const open = element("button","btn light","Ver");
   open.type = "button";
   open.dataset.open = product.id;
-  actions.append(amount,open);
+  const add = element("button","btn blue","Agregar al carrito");
+  add.type = "button";
+  add.dataset.add = product.id;
+  actions.append(amount,add,open);
   content.append(element("h3","",product.name.replaceAll("USB-C","USB‑C")),element("p","",product.detail),actions);
   card.append(preview,content);
   return card;
@@ -1567,6 +1585,7 @@ function openProduct(id) {
   $("detail-description").textContent = current.detail;
   putPrice($("detail-price"),current);
   $("quantity").value = 1;
+  detailDialog.querySelector(".detail-grid").scrollTop = 0;
   $("variant").value = "usb";
   $("variant-row").hidden = current.id !== "combo";
   $("detail-orbit").setAttribute("aria-label","Visor 3D de " + current.name);
@@ -1605,10 +1624,10 @@ function cartRow(item,index) {
   remove.dataset.item = index;
   remove.dataset.change = "remove";
   description.append(element("strong","",product.name),
-    element("small","",(item.variant ? variants[item.variant] + " · " : "") + price(product.price * item.qty)),remove);
+    element("small","",(item.variant ? variants[item.variant] + " · " : "") + price(product.price * item.qty)));
   const controls = element("div","qty");
   controls.append(quantityButton(index,"minus","Reducir cantidad","−",item.qty === 1),
-    element("span","",String(item.qty)),quantityButton(index,"plus","Aumentar cantidad","+",item.qty === 99));
+    element("span","",String(item.qty)),quantityButton(index,"plus","Aumentar cantidad","+",item.qty === 99),remove);
   row.append(description,controls);
   return row;
 }
@@ -1753,6 +1772,18 @@ document.addEventListener("click",event => {
   if (!button) return;
   if (button.hasAttribute("data-close")) button.closest("dialog").close();
   if (button.dataset.open) openProduct(button.dataset.open);
+  if (button.dataset.add && !orderPending) {
+    const product = byId[button.dataset.add];
+    if (!product) return;
+    if (product.id === "combo") {
+      openProduct(product.id);
+      $("variant").focus();
+    } else if (addToCart(product.id,"",1)) {
+      showModal(cartDialog);
+    } else {
+      notify("Ya tenés 99 unidades de este producto en el carrito.");
+    }
+  }
   if (button.dataset.media) selectDetailMedia(button.dataset.media);
   if (button.dataset.category) {
     category = button.dataset.category;
@@ -1781,23 +1812,27 @@ $("variant").addEventListener("change", () => {
   if (!$("detail-photo").hidden) selectDetailMedia("photo");
 });
 $("open-cart").addEventListener("click",() => showModal(cartDialog));
+function addToCart(id,variant,qty) {
+  const match = items.find(item => item.id === id && item.variant === variant);
+  if ((match?.qty ?? 0) + qty > 99) return false;
+  clearOrderDraft();
+  if (match) match.qty += qty;
+  else items.push({id,variant,qty});
+  shopData.activity("add",{id,variant},match ? match.qty : qty);
+  saveCart();
+  renderCart();
+  return true;
+}
 $("detail-form").addEventListener("submit",event => {
   event.preventDefault();
   if (orderPending) return;
   const qty = $("quantity").valueAsNumber;
   const variant = current.id === "combo" ? $("variant").value : "";
-  const match = items.find(item => item.id === current.id && item.variant === variant);
-  if (match && match.qty + qty > 99) {
+  if (!addToCart(current.id,variant,qty)) {
     $("quantity").setCustomValidity("Podés agregar hasta 99 unidades de este producto.");
     $("quantity").reportValidity();
     return;
   }
-  clearOrderDraft();
-  if (match) match.qty += qty;
-  else items.push({id:current.id,variant,qty});
-  shopData.activity("add",{id:current.id,variant},match ? match.qty : qty);
-  saveCart();
-  renderCart();
   detailDialog.close();
   if (event.submitter?.value === "order") showModal(cartDialog);
   else notify("Agregado al carrito");
