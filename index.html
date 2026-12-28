@@ -126,6 +126,12 @@ dialog{padding:0;border:1px solid var(--line);border-radius:12px;width:min(902px
 .hero-art .photo-stage{cursor:default}
 .cart-image-placeholder{width:70px;height:64px;border-radius:5px;background:#f0f4fa}
 #cart-notice{margin-block:0 12px}
+.orbit-modes-only .orbit-directions,.orbit-modes-only .orbit-actions{display:none}
+.card-actions{align-items:stretch;flex-direction:column}
+.card-actions .price{font-size:clamp(1.45rem,3vw,2.25rem);line-height:1.08}
+.detail-info #detail-price>.price{font-size:clamp(2.2rem,7vw,3.15rem);line-height:1.1}
+.cart-remove.icon-button{display:grid;place-items:center;width:44px;height:44px;color:#b42318;border-color:#f3bab4;background:#fff4f3}
+.cart-remove.icon-button:hover{background:#ffe4e0}
 </style></head>
 <body>
 <header class="header"><div class="wrap nav">
@@ -1425,7 +1431,7 @@ function productCard(product) {
   const actions = element("div","card-actions");
   const amount = element("div");
   putPrice(amount,product);
-  const open = element("button","btn light",product.hasModel ? "Ver en 3D" : "Ver producto");
+  const open = element("button","btn blue","Ordenar al carrito");
   open.type = "button";
   open.dataset.open = product.id;
   actions.append(amount,open);
@@ -1565,6 +1571,7 @@ function openProduct(id) {
   $("variant-row").hidden = current.id !== "combo";
   $("detail-orbit").setAttribute("aria-label","Visor 3D de " + current.name);
   $("detail-media-switch").hidden = !current.hasModel;
+  $("detail-orbit-controls").classList.toggle("orbit-modes-only",current.id === "airpods");
   selectDetailMedia(current.hasModel ? "model" : "photo");
   if (current.hasModel) detailOrbit(current.id,{restart:true});
   showModal(detailDialog);
@@ -1591,8 +1598,10 @@ function cartRow(item,index) {
   const source = productPhotos(product,item.variant)[0];
   row.append(source ? productImage(source) : element("span","cart-image-placeholder"));
   const description = element("div");
-  const remove = element("button","text-link","Quitar");
+  const remove = element("button","icon-button cart-remove");
   remove.type = "button";
+  remove.setAttribute("aria-label","Quitar " + lineName(item) + " del carrito");
+  remove.insertAdjacentHTML("beforeend",'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M9 6V4h6v2M5 6l1 14h12l1-14M10 10v6m4-6v6"/></svg>');
   remove.dataset.item = index;
   remove.dataset.change = "remove";
   description.append(element("strong","",product.name),
