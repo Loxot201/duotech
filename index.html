@@ -1599,10 +1599,10 @@ function renderFeatured() {
     image.decoding = "async";
     const info = element("div","launch-product-info");
     const amount = element("div","launch-price");
-    const open = element("button","btn","Ver en 3D");
+    const open = element("button","btn","Ordenar ya");
     open.type = "button";
     open.dataset.open = product.id;
-    open.setAttribute("aria-label","Abrir el visor 3D de " + product.name);
+    open.setAttribute("aria-label","Ordenar ya · " + product.name);
     putPrice(amount,product);
     info.append(element("h3","",product.name),amount,open);
     card.append(image,info);
